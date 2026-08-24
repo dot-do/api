@@ -35,7 +35,8 @@ export type {
 
 export { responseMiddleware } from './response'
 export { contextMiddleware, corsMiddleware, authMiddleware, rateLimitMiddleware, createErrorHandler } from './middleware'
-export { crudConvention, proxyConvention, rpcConvention, mcpConvention, analyticsMiddleware, analyticsRoutes, analyticsBufferRoutes, AnalyticsBufferDO, testingConvention, databaseConvention, DatabaseDO, functionsConvention } from './conventions'
+export { crudConvention, proxyConvention, rpcConvention, mcpConvention, mcpWrapConvention, McpHttpClient, McpUpstreamError, generateSdkSource, analyticsMiddleware, analyticsRoutes, analyticsBufferRoutes, AnalyticsBufferDO, testingConvention, databaseConvention, DatabaseDO, functionsConvention } from './conventions'
+export type { McpWrapConfig, McpWrapUpstream, McpWrapConnectionConfig, McpToolDescriptor, McpServerInfo, McpToolCallResult } from './conventions'
 export type { AnalyticsBufferConfig, BufferEvent, TestingConfig, TestCase, RestTestCase, Example } from './conventions'
 export type { FunctionsConfig, FunctionDef, ProxyDef, MashupDef, LookupDef, PipelineDef } from './conventions'
 export { parseSchema, parseField, parseModel, generateJsonSchema } from './conventions/database'

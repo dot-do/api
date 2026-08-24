@@ -2,7 +2,7 @@ import { Hono } from 'hono'
 import type { ApiConfig, ApiEnv } from './types'
 import { responseMiddleware } from './response'
 import { contextMiddleware, corsMiddleware, authMiddleware, rateLimitMiddleware, createErrorHandler } from './middleware'
-import { crudConvention, proxyConvention, rpcConvention, mcpConvention, analyticsMiddleware, analyticsRoutes, analyticsBufferRoutes, testingConvention, databaseConvention, functionsConvention } from './conventions'
+import { crudConvention, proxyConvention, rpcConvention, mcpConvention, mcpWrapConvention, analyticsMiddleware, analyticsRoutes, analyticsBufferRoutes, testingConvention, databaseConvention, functionsConvention } from './conventions'
 import { McpToolRegistry } from './mcp-registry'
 
 export function API(config: ApiConfig): Hono<ApiEnv> {
@@ -100,6 +100,13 @@ export function API(config: ApiConfig): Hono<ApiEnv> {
         ...t,
         routeOnly: true,
       })))
+    }
+  }
+
+  // MCP wrap convention - remote MCP servers projected as REST + typed TS SDK
+  if (config.mcpWrap) {
+    for (const [prefix, wrapConfig] of Object.entries(config.mcpWrap)) {
+      app.route(prefix, mcpWrapConvention(wrapConfig))
     }
   }
 

@@ -239,6 +239,8 @@ export interface ApiConfig {
   proxy?: ProxyConfig
   rpc?: RpcConfig
   mcp?: McpConfig
+  /** Wrap remote MCP servers as REST + typed TS SDK (mcp-wrap convention). Keys are mount prefixes, e.g. { '/cloudflare-docs': { upstream: '…/mcp' } }. */
+  mcpWrap?: Record<string, import('./conventions/mcp-wrap').McpWrapConfig>
   analytics?: AnalyticsConfig
   analyticsBuffer?: import('./conventions/analytics-buffer').AnalyticsBufferConfig
   testing?: TestingConfig

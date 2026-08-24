@@ -2,6 +2,15 @@ export { crudConvention } from './crud'
 export { proxyConvention } from './proxy'
 export { rpcConvention } from './rpc'
 export { mcpConvention } from './mcp'
+export { mcpWrapConvention, McpHttpClient, McpUpstreamError, generateSdkSource, schemaToType } from './mcp-wrap'
+export type {
+  McpWrapConfig,
+  McpWrapUpstream,
+  McpWrapConnectionConfig,
+  McpToolDescriptor,
+  McpServerInfo,
+  McpToolCallResult,
+} from './mcp-wrap'
 export { analyticsMiddleware, analyticsRoutes } from './analytics'
 export { analyticsBufferRoutes, AnalyticsBufferDO } from './analytics-buffer'
 export type { AnalyticsBufferConfig, BufferEvent } from './analytics-buffer'
