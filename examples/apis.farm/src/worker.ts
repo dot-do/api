@@ -364,7 +364,7 @@ export default {
             run: `npx autonomous-qa suite ${ORIGIN}/verify/suite.json --env prod --expect-digest ${digest.replace('sha256:', '')}`,
             declaredOnCard: false,
             declaredOnCardNote:
-              'interfaces.testSuite is not declared: the declarative dialect is GET-only and cannot honestly cover the MCP tools and the POST door (A.8.7 coverage). The suite is published and runnable here regardless; card links.verify names this page.',
+              'interfaces.testSuite is not declared: the declarative dialect is GET-only and does not cover the MCP tools and the POST door (A.8.7 coverage). The suite is published and runnable here regardless; card links.verify names this page.',
             conformance: 'https://api.qa/apis.farm',
           },
           200,
