@@ -10,11 +10,13 @@
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1
-  }
+  },
 
-  // api.repair is HELD (netim; zone live, no record) and sits in the
-  // 2026-09-10 netim expiry block — the RENEWAL is the register row's gating
-  // administrative action (dated Batch-S admin), not this build. Route
-  // attachment is a deploy decision, not a wave-zero requirement:
-  // "routes": [{ "pattern": "api.repair/*", "zone_name": "api.repair" }]
+  // api.repair sits in the 2026-09-10 netim expiry block — the RENEWAL is the
+  // register row's gating administrative action (dated Batch-S admin), not
+  // this build. Serving attach (SHIP ruling 2026-08-24): zone api.repair is
+  // pre-existing on the .do account (3c314360ecce4c51c982e3cd740266ae), so
+  // the ruled pattern is a DIRECT Workers custom domain (precedent: apis.farm,
+  // api.services on the same account).
+  "routes": [{ "pattern": "api.repair", "custom_domain": true }]
 }
