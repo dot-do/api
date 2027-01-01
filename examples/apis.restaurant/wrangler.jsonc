@@ -10,13 +10,13 @@
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1
-  }
+  },
 
-  // apis.restaurant is ZONELESS (name held at porkbun, exp 2027-07-25, NO
-  // Cloudflare zone — Batch-S hours-class admin item; blocks serving only,
-  // never the build). Route attachment is a deploy decision AFTER zone
-  // provisioning:
-  // "routes": [{ "pattern": "apis.restaurant/*", "zone_name": "apis.restaurant" }]
+  // Zone provisioned by the Batch-S sweep: apis.restaurant ACTIVE on the .do
+  // account (zone a1e2a30d246efedb1659923741f5fee4) — direct custom domain
+  // per the ruled serving pattern (zone already lives on .do).
+  "routes": [{ "pattern": "apis.restaurant", "custom_domain": true }]
+
   //
   // apis.pizza / apis.catering (also zoneless) are sub-verticals INSIDE this
   // property per the property-grain ruling — addresses of the same instance,
