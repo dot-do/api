@@ -1,6 +1,0 @@
-node_modules/
-.wrangler/
-_worker.js
-dist/
-.env
-.dev.vars
